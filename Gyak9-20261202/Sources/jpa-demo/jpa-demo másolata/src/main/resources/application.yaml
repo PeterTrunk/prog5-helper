@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: jpa-demo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library?ApplicationName=library-demo
+    username: library
+    password: library
+    hikari:
+      pool-name: LibraryPool
+      maximum-pool-size: 5

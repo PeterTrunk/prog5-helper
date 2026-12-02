@@ -1,0 +1,81 @@
+### List authors
+GET http://localhost:8080/api/authors
+
+### Get author
+GET http://localhost:8080/api/authors/1
+
+### Get missing author
+GET http://localhost:8080/api/authors/999
+
+### List books of author
+GET http://localhost:8080/api/authors/1/books
+
+### Create author
+POST http://localhost:8080/api/authors
+Content-Type: application/json
+
+{
+  "name": "Ursula K. Le Guin"
+}
+
+### Create invalid author
+POST http://localhost:8080/api/authors
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### Rename author
+PUT http://localhost:8080/api/authors/4
+Content-Type: application/json
+
+{
+  "name": "Frank Patrick Herbert"
+}
+
+### Delete author
+DELETE http://localhost:8080/api/authors/4
+
+### List books
+GET http://localhost:8080/api/books
+
+### List books paged and sorted
+GET http://localhost:8080/api/books?page=0&size=3&sort=title,asc
+
+### Get book
+GET http://localhost:8080/api/books/3
+
+### Create book
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Children of Dune",
+  "publishedYear": 1976,
+  "authorId": 4,
+  "genreIds": [2]
+}
+
+### Create book with unknown genre
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Unknown",
+  "publishedYear": 2000,
+  "authorId": 1,
+  "genreIds": [999]
+}
+
+### Add genre to book
+PUT http://localhost:8080/api/books/7/genres/6
+
+### Remove genre from book
+DELETE http://localhost:8080/api/books/7/genres/6
+
+### Delete book
+DELETE http://localhost:8080/api/books/7
+
+### List genres
+GET http://localhost:8080/api/genres

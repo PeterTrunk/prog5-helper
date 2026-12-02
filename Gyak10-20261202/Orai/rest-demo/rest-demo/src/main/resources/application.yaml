@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: rest-demo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library?ApplicationName=library-rest-demo
+    username: library
+    password: library
+    hikari:
+      pool-name: LibraryPool
+      maximum-pool-size: 5
+
+  sql:
+    init:
+      mode: always
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  default-produces-media-type: application/json
+  swagger-ui:
+    path: /docs
+    tags-sorter: alpha
+    operations-sorter: method
+    display-operation-id: true
+    display-request-duration: true
+    try-it-out-enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug

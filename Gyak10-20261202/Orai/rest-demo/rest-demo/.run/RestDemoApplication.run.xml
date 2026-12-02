@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Library REST demo" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="hu.mik.pte.prog5.rest_demo.RestDemoApplication" />
+    <module name="rest-demo" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
