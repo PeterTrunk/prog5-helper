@@ -1,0 +1,342 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Library API", "description": "Library management app", "version": "v1" },
+  "servers": [{ "url": "http://localhost:8088", "description": "Generated server url" }],
+  "tags": [{ "name": "Authors", "description": "Authors in the library" }],
+  "paths": {
+    "/api/books/{id}/genres/{genreId}": {
+      "put": {
+        "tags": ["book-controller"],
+        "operationId": "addGenre",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Id of the book",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" },
+            "example": 3
+          },
+          {
+            "name": "genreId",
+            "in": "path",
+            "description": "Id of the genre",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" },
+            "example": 4
+          }
+        ],
+        "responses": { "204": { "description": "No Content" } }
+      },
+      "delete": {
+        "tags": ["book-controller"],
+        "operationId": "removeGenre",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          {
+            "name": "genreId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": { "204": { "description": "No Content" } }
+      }
+    },
+    "/api/authors/{id}": {
+      "get": {
+        "tags": ["Authors"],
+        "summary": "Get an author",
+        "description": "Returns the author  with the profile and the number of books",
+        "operationId": "findById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/AuthorDetailsDto" } } }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Authors"],
+        "operationId": "rename",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/AuthorRequest" } }
+          },
+          "required": true
+        },
+        "responses": { "204": { "description": "No Content" } }
+      },
+      "delete": {
+        "tags": ["Authors"],
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": { "204": { "description": "No Content" } }
+      }
+    },
+    "/api/books": {
+      "get": {
+        "tags": ["book-controller"],
+        "operationId": "findAll",
+        "parameters": [
+          {
+            "name": "pageable",
+            "in": "query",
+            "required": true,
+            "schema": { "$ref": "#/components/schemas/Pageable" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/PagedModelBookDto" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["book-controller"],
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/BookRequest" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/BookDto" } } }
+          }
+        }
+      }
+    },
+    "/api/authors": {
+      "get": {
+        "tags": ["Authors"],
+        "description": "List all authors",
+        "operationId": "listAuthors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/AuthorDto" } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Authors"],
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/AuthorRequest" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Book created",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/AuthorDto" } } }
+          },
+          "400": {
+            "description": "Invalid book or unkown genre",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/AuthorDto" } } }
+          }
+        }
+      }
+    },
+    "/api/genres": {
+      "get": {
+        "tags": ["genre-conroller"],
+        "operationId": "findAll_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/GenreDto" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}": {
+      "get": {
+        "tags": ["book-controller"],
+        "operationId": "findById_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": { "*/*": { "schema": { "$ref": "#/components/schemas/BookDetailsDto" } } }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["book-controller"],
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": { "204": { "description": "No Content" } }
+      }
+    },
+    "/api/authors/{id}/books": {
+      "get": {
+        "tags": ["Authors"],
+        "operationId": "findBooks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/BookDto" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuthorRequest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Full name of author", "example": "Tim Honks" }
+        },
+        "required": ["name"]
+      },
+      "BookRequest": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "maxLength": 100, "minLength": 0 },
+          "publishedYear": { "type": "integer", "format": "int32" },
+          "authorId": { "type": "integer", "format": "int64" },
+          "genreIds": { "type": "array", "items": { "type": "integer", "format": "int64" } }
+        },
+        "required": ["authorId", "genreIds", "title"]
+      },
+      "BookDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "title": { "type": "string" },
+          "publishedYear": { "type": "integer", "format": "int32" },
+          "authorId": { "type": "integer", "format": "int64" }
+        }
+      },
+      "AuthorDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "name": { "type": "string" }
+        }
+      },
+      "GenreDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "name": { "type": "string" }
+        }
+      },
+      "Pageable": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer", "format": "int32", "minimum": 0 },
+          "size": { "type": "integer", "format": "int32", "minimum": 1 },
+          "sort": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "PageMetadata": {
+        "type": "object",
+        "properties": {
+          "size": { "type": "integer", "format": "int64" },
+          "number": { "type": "integer", "format": "int64" },
+          "totalElements": { "type": "integer", "format": "int64" },
+          "totalPages": { "type": "integer", "format": "int64" }
+        },
+        "required": ["number", "size", "totalElements", "totalPages"]
+      },
+      "PagedModelBookDto": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "array", "items": { "$ref": "#/components/schemas/BookDto" } },
+          "page": { "$ref": "#/components/schemas/PageMetadata" }
+        },
+        "required": ["content", "page"]
+      },
+      "BookDetailsDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "title": { "type": "string" },
+          "publishedYear": { "type": "integer", "format": "int32" },
+          "author": { "$ref": "#/components/schemas/AuthorDto" },
+          "genres": { "type": "array", "items": { "$ref": "#/components/schemas/GenreDto" } }
+        }
+      },
+      "AuthorDetailsDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64" },
+          "name": { "type": "string" },
+          "bio": { "type": "string" },
+          "website": { "type": "string" },
+          "bookCount": { "type": "integer", "format": "int64" }
+        }
+      }
+    }
+  }
+}

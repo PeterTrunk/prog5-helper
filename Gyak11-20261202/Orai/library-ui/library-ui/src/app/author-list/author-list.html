@@ -1,0 +1,27 @@
+<section>
+  <table>
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (author of authors(); track author.id){
+        <tr [class.selected]="author.id === selectedId()" ]>
+          <td>{{author.id}}</td>
+          <td>{{author.name}}</td>
+          <td>
+            <button type="button" class="secondary" (click)="edit.emit(author)">Edit</button>
+            <button type="button" class="secondary" (click)="remove.emit(author)">Remove</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2"> No authors yet</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

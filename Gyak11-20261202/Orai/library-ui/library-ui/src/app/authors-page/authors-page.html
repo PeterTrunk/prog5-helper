@@ -1,0 +1,10 @@
+<app-author-form
+  [author]="selected()"
+  (cancel)="selected.set(null)"
+  (save)="save($event)"></app-author-form>
+@if (authors(); as authors) {
+  <app-author-list [selectedId]="selected()?.id ?? null"
+                   (edit)="selected.set($event)"
+                   (remove)="remove($event)"
+                   [authors]="authors"></app-author-list>
+}
